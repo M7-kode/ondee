@@ -15,8 +15,8 @@ Ouvre la page dans deux onglets ou sur deux appareils : l'un émet, l'autre éco
 
 ## Sur téléphone
 
-Le micro ne s'ouvre que sur une page en `https://`. Publie le dossier avec GitHub Pages
-(Settings > Pages > branche `main`), puis ouvre l'adresse sur les téléphones.
+Le micro ne s'ouvre que sur une page en `https://`. L'app est en ligne sur
+https://ondee-app.pages.dev (Cloudflare Pages). Pour publier une nouvelle version : `npm run deploy`.
 À chaque nouvelle version, change `ondee-1` en `ondee-2` dans `sw.js`, sinon les téléphones gardent l'ancienne.
 
 ## Comprendre le code

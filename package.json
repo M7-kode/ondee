@@ -8,6 +8,8 @@
   "scripts": {
     "start": "python3 -m http.server 8080",
     "test": "node --test",
-    "bench": "node bench/bench.js"
+    "bench": "node bench/bench.js",
+    "build": "mkdir -p dist && cp -r index.html style.css sw.js manifest.webmanifest LICENSE src fonts icons dist/",
+    "deploy": "npm run build && npx wrangler pages deploy dist --project-name ondee-app --branch main"
   }
 }
