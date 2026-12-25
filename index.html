@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ondée</title>
+<meta name="description" content="Un téléphone émet, toute la salle reçoit. Des messages courts envoyés par le son, sans internet.">
+<meta name="theme-color" content="#2447F5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icone-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="./" aria-label="Ondée, accueil"><img src="icons/logo-nuage.svg" alt="ondée" height="34"></a>
+  <div class="tabs" role="tablist" aria-label="Mode">
+    <button role="tab" id="tab-tx" aria-controls="tx" aria-selected="true">Envoyer</button>
+    <button role="tab" id="tab-rx" aria-controls="rx" aria-selected="false" tabindex="-1">Écouter</button>
+  </div>
+</header>
+
+<main>
+  <section id="tx" role="tabpanel" aria-labelledby="tab-tx">
+    <div class="rain" id="rain" aria-hidden="true"><svg id="rain-svg" preserveAspectRatio="xMidYMin slice"></svg></div>
+    <form id="form">
+      <label for="text">Ton message</label>
+      <textarea id="text" rows="3" placeholder="Colle un lien ou écris une phrase" spellcheck="false"></textarea>
+      <p class="count" id="count" aria-live="polite"></p>
+      <fieldset>
+        <legend>La salle</legend>
+        <div class="modes" id="modes"></div>
+      </fieldset>
+      <button class="go" id="go" type="submit">Émettre</button>
+      <button class="link" id="save" type="button">Enregistrer le son (.wav)</button>
+    </form>
+  </section>
+
+  <section id="rx" role="tabpanel" aria-labelledby="tab-rx" hidden>
+    <div class="scope"><canvas id="scope" width="720" height="360" role="img" aria-label="Spectre du son capté, de 1,5 à 6,1 kHz"></canvas>
+      <p id="status" role="status">Le micro est coupé.</p>
+      <div class="bar" id="bar" hidden><i></i></div>
+    </div>
+    <button class="go" id="listen" type="button">Écouter</button>
+    <label class="link file">Lire un fichier audio<input type="file" id="file" accept="audio/*"></label>
+    <ol id="inbox" aria-label="Messages reçus"></ol>
+  </section>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

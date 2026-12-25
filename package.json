@@ -1,0 +1,13 @@
+{
+  "name": "ondee",
+  "version": "1.0.0",
+  "description": "Ondée : envoyer des messages courts par le son, d'un téléphone à toute une salle",
+  "type": "module",
+  "license": "MIT",
+  "author": "Malick Aminou",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test",
+    "bench": "node bench/bench.js"
+  }
+}

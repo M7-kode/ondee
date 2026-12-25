@@ -1,0 +1,53 @@
+@font-face{font-family:"Mona Sans";src:url(fonts/mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:"Commit Mono";src:url(fonts/commit-mono.woff2) format("woff2");font-display:swap}
+:root{--nuage:#E4E8EA;--orage:#14222B;--averse:#2447F5;--parapluie:#FF5436;--eclaircie:#C9D6FF;--blanc:#fff;--brume:#5A6870}
+*{box-sizing:border-box;margin:0}
+html{background:var(--nuage);color:var(--orage);font:500 17px/1.45 "Mona Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100dvh;max-width:560px;margin:auto;display:flex;flex-direction:column}
+header{background:var(--averse);padding:calc(18px + env(safe-area-inset-top)) 20px 0;display:flex;flex-direction:column;gap:18px}
+.logo img{display:block}
+.tabs{display:flex;gap:4px}
+.tabs button{flex:1;min-height:50px;border:0;border-radius:10px 10px 0 0;font:inherit;font-weight:700;color:#fff;background:transparent;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--nuage);color:var(--orage)}
+main{flex:1;display:flex}
+section{flex:1;min-width:0;padding:20px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+section[hidden]{display:none}
+.rain{height:152px;overflow:hidden}
+.rain svg{width:100%;height:100%;display:block}
+.rain path{fill:var(--averse)}
+.rain path.signal{fill:var(--orage)}
+.rain path.on{fill:var(--parapluie)}
+form{display:flex;flex-direction:column;gap:10px}
+label,legend{font-weight:700}
+textarea{width:100%;resize:vertical;min-height:92px;padding:14px;border:2px solid var(--orage);border-radius:0;background:#fff;color:inherit;font:inherit;font-size:18px}
+textarea::placeholder{color:var(--brume);opacity:1}
+.count{font:400 14px/1.4 "Commit Mono",monospace;color:var(--brume);min-height:1.4em}
+.count.over{color:var(--orage);font-weight:700}
+fieldset{border:0;padding:0;margin:4px 0 6px}
+legend{padding:0;margin-bottom:8px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr)}
+.modes label{display:block;cursor:pointer;border:2px solid var(--orage);margin-left:-2px;padding:10px 12px 12px;background:transparent;font-weight:700}
+.modes label:first-child{margin-left:0}
+.modes small{display:block;font-weight:500;font-size:14px;line-height:1.3;color:var(--brume);margin-top:2px}
+.modes input{position:absolute;opacity:0}
+.modes label:has(:checked){background:var(--orage);color:#fff}
+.modes label:has(:checked) small{color:var(--eclaircie)}
+.go{min-height:62px;border:0;border-radius:0;background:var(--averse);color:#fff;font:800 20px/1 "Mona Sans",sans-serif;font-stretch:112%;cursor:pointer}
+.go.live{background:var(--parapluie);color:var(--orage)}
+.go:disabled{background:#C6CED2;color:var(--brume);cursor:default}
+.link{align-self:center;min-height:44px;display:inline-flex;align-items:center;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.link:disabled{opacity:.5;cursor:default}
+.file input{position:absolute;width:1px;height:1px;opacity:0}
+:is(button,textarea,a,.modes label:has(:focus-visible),.file:has(:focus-visible)):focus-visible,.modes label:has(:focus-visible),.file:has(:focus-visible){outline:3px solid var(--parapluie);outline-offset:2px}
+.scope{background:var(--orage);color:#fff}
+.scope canvas{display:block;width:100%;aspect-ratio:2/1}
+.scope p{padding:14px 16px;font-weight:700}
+.bar{height:8px;background:#2B3B45}
+.bar i{display:block;height:100%;width:0;background:var(--parapluie)}
+#inbox{list-style:none;padding:0;display:flex;flex-direction:column;gap:12px}
+#inbox li{background:#fff;padding:16px;border-left:10px solid var(--parapluie)}
+#inbox p{font-size:20px;line-height:1.35;font-weight:600;overflow-wrap:anywhere}
+#inbox .meta{font:400 13px/1.5 "Commit Mono",monospace;color:var(--brume);margin-top:8px}
+#inbox .acts{display:flex;gap:18px;margin-top:6px}
+#inbox .acts>*{min-height:44px;display:inline-flex;align-items:center;border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--averse);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media (min-width:600px){body{border-inline:1px solid #C6CED2}}

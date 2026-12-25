@@ -1,0 +1,128 @@
+{
+ "trials": 60,
+ "text": "https://example.org/algo-td3",
+ "packet": [],
+ "symbol": [],
+ "echo": [
+  {
+   "mode": "vite",
+   "drr": 0,
+   "rate": 1
+  },
+  {
+   "mode": "vite",
+   "drr": -3,
+   "rate": 1
+  },
+  {
+   "mode": "vite",
+   "drr": -6,
+   "rate": 0.9333333333333333
+  },
+  {
+   "mode": "vite",
+   "drr": -9,
+   "rate": 0.6166666666666667
+  },
+  {
+   "mode": "vite",
+   "drr": -12,
+   "rate": 0.13333333333333333
+  },
+  {
+   "mode": "vite",
+   "drr": -15,
+   "rate": 0
+  },
+  {
+   "mode": "vite",
+   "drr": -18,
+   "rate": 0
+  },
+  {
+   "mode": "vite",
+   "drr": -21,
+   "rate": 0
+  },
+  {
+   "mode": "salle",
+   "drr": 0,
+   "rate": 1
+  },
+  {
+   "mode": "salle",
+   "drr": -3,
+   "rate": 0.9833333333333333
+  },
+  {
+   "mode": "salle",
+   "drr": -6,
+   "rate": 1
+  },
+  {
+   "mode": "salle",
+   "drr": -9,
+   "rate": 1
+  },
+  {
+   "mode": "salle",
+   "drr": -12,
+   "rate": 0.8833333333333333
+  },
+  {
+   "mode": "salle",
+   "drr": -15,
+   "rate": 0
+  },
+  {
+   "mode": "salle",
+   "drr": -18,
+   "rate": 0
+  },
+  {
+   "mode": "salle",
+   "drr": -21,
+   "rate": 0
+  },
+  {
+   "mode": "amphi",
+   "drr": 0,
+   "rate": 1
+  },
+  {
+   "mode": "amphi",
+   "drr": -3,
+   "rate": 1
+  },
+  {
+   "mode": "amphi",
+   "drr": -6,
+   "rate": 1
+  },
+  {
+   "mode": "amphi",
+   "drr": -9,
+   "rate": 1
+  },
+  {
+   "mode": "amphi",
+   "drr": -12,
+   "rate": 1
+  },
+  {
+   "mode": "amphi",
+   "drr": -15,
+   "rate": 0.5166666666666667
+  },
+  {
+   "mode": "amphi",
+   "drr": -18,
+   "rate": 0.016666666666666666
+  },
+  {
+   "mode": "amphi",
+   "drr": -21,
+   "rate": 0.016666666666666666
+  }
+ ]
+}
