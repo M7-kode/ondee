@@ -139,6 +139,3 @@ $('file').addEventListener('change', async (e) => {
 });
 
 refresh();
-// En local, pas de cache : tes modifications s'affichent tout de suite (ajoute ?pwa à l'adresse pour tester le hors-ligne).
-const local = ['localhost', '127.0.0.1'].includes(location.hostname) && !location.search.includes('pwa');
-if ('serviceWorker' in navigator && location.protocol !== 'file:' && !local) navigator.serviceWorker.register('sw.js');

@@ -1,1 +1,50 @@
-{"name":"Ondée","short_name":"Ondée","description":"Des messages envoyés par le son, à toute une salle.","lang":"fr","start_url":"./","display":"standalone","background_color":"#2447F5","theme_color":"#2447F5","icons":[{"src":"icons/icone-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icone-512.png","sizes":"512x512","type":"image/png"},{"src":"icons/icone-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
+{
+  "id": "/",
+  "name": "Ondée",
+  "short_name": "Ondée",
+  "description": "Des messages envoyés par le son, à toute une salle.",
+  "lang": "fr",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#2447F5",
+  "theme_color": "#2447F5",
+  "icons": [
+    {
+      "src": "icons/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "scope": "./",
+  "categories": [
+    "utilities",
+    "education"
+  ],
+  "screenshots": [
+    {
+      "src": "icons/capture-envoyer.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Écrire un message et l'émettre"
+    },
+    {
+      "src": "icons/capture-ecouter.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Écouter et recevoir le message"
+    }
+  ]
+}

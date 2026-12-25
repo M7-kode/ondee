@@ -50,4 +50,11 @@ legend{padding:0;margin-bottom:8px}
 #inbox .meta{font:400 13px/1.5 "Commit Mono",monospace;color:var(--brume);margin-top:8px}
 #inbox .acts{display:flex;gap:18px;margin-top:6px}
 #inbox .acts>*{min-height:44px;display:inline-flex;align-items:center;border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--averse);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+[hidden]{display:none!important}
+footer{padding:0 20px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+footer:not(:has(>:not([hidden]))){display:none}
+.hint{font-size:15px;color:var(--brume);text-align:center}
+.update{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--orage);color:#fff;padding:8px 20px}
+.update p{font-weight:600}
+.update button{white-space:nowrap;min-height:44px;padding:0 16px;border:0;background:var(--parapluie);color:var(--orage);font:inherit;font-weight:700;cursor:pointer}
 @media (min-width:600px){body{border-inline:1px solid #C6CED2}}

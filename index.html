@@ -19,6 +19,7 @@
     <button role="tab" id="tab-rx" aria-controls="rx" aria-selected="false" tabindex="-1">Écouter</button>
   </div>
 </header>
+<div id="update" class="update" role="status" hidden><p>Nouvelle version prête.</p><button id="update-go" type="button">Mettre à jour</button></div>
 
 <main>
   <section id="tx" role="tabpanel" aria-labelledby="tab-tx">
@@ -46,6 +47,12 @@
     <ol id="inbox" aria-label="Messages reçus"></ol>
   </section>
 </main>
+
+<footer>
+  <button class="link" id="install" type="button" hidden>Installer Ondée sur cet appareil</button>
+  <p id="install-ios" class="hint" hidden>Pour l’installer : ouvre le menu Partager, puis choisis « Sur l’écran d’accueil ».</p>
+</footer>
+<script type="module" src="src/pwa.js"></script>
 <script type="module" src="src/app.js"></script>
 </body>
 </html>

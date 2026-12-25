@@ -7,7 +7,7 @@ Envoyer un message court par le son. Un téléphone émet, toute la salle reçoi
 Il faut un navigateur récent, Python 3 et Node 20 ou plus. Aucune dépendance à installer.
 
 ```bash
-npm test      # 16 tests
+npm test      # 19 tests
 npm start     # http://localhost:8080
 ```
 
@@ -17,7 +17,10 @@ Ouvre la page dans deux onglets ou sur deux appareils : l'un émet, l'autre éco
 
 Le micro ne s'ouvre que sur une page en `https://`. L'app est en ligne sur
 https://ondee-app.pages.dev (Cloudflare Pages). Pour publier une nouvelle version : `npm run deploy`.
-À chaque nouvelle version, change `ondee-1` en `ondee-2` dans `sw.js`, sinon les téléphones gardent l'ancienne.
+
+Ondée est une PWA : elle s'installe sur l'écran d'accueil et marche sans internet après la première visite.
+Le build calcule la version du cache à partir des fichiers ; les téléphones proposent alors « Mettre à jour ».
+Pour essayer le hors-ligne en local : `http://localhost:8080/?pwa`.
 
 ## Comprendre le code
 
