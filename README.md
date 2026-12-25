@@ -7,7 +7,7 @@ Envoyer un message court par le son. Un téléphone émet, toute la salle reçoi
 Il faut un navigateur récent, Python 3 et Node 20 ou plus. Aucune dépendance à installer.
 
 ```bash
-npm test      # 19 tests
+npm test      # 23 tests
 npm start     # http://localhost:8080
 ```
 

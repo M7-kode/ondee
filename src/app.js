@@ -2,11 +2,15 @@ import { modulate, Receiver, MODES, symbolsFor, durationFor, symbolSeconds } fro
 import { MAX_BYTES } from './frame.js';
 import { strokes, toPath } from './pattern.js';
 import { fft } from './fft.js';
+import { keepAwake } from './awake.js';
 
 const $ = (id) => document.getElementById(id);
 const bytes = (s) => new TextEncoder().encode(s).length;
 let ctx = null;
 const audio = () => { ctx ??= new AudioContext(); if (ctx.state === 'suspended') ctx.resume(); return ctx; };
+
+let sending = null, stream = null, node = null;
+const syncScreen = keepAwake(() => !!(sending || stream));
 
 /* ---------- Onglets ---------- */
 const tabs = [$('tab-tx'), $('tab-rx')];
@@ -17,7 +21,7 @@ for (const t of tabs) {
 }
 
 /* ---------- Envoyer ---------- */
-let mode = 'salle', sending = null;
+let mode = 'salle';
 $('modes').innerHTML = Object.entries(MODES).map(([id, m]) => `<label><input type="radio" name="mode" value="${id}" ${id === mode ? 'checked' : ''}>${m.label}<small>${m.hint}</small></label>`).join('');
 $('modes').addEventListener('change', (e) => { mode = e.target.value; refresh(); });
 $('text').addEventListener('input', refresh);
@@ -46,11 +50,11 @@ $('form').addEventListener('submit', (e) => {
   const buf = ac.createBuffer(1, x.length, ac.sampleRate); buf.copyToChannel(x, 0);
   sending = ac.createBufferSource(); sending.buffer = buf; sending.connect(ac.destination);
   const t0 = ac.currentTime + 0.05, T = symbolSeconds(MODES[mode].k), paths = $('rain-svg').children;
-  sending.start(t0); $('go').textContent = 'Arrêter'; $('go').classList.add('live');
+  sending.start(t0); $('go').textContent = 'Arrêter'; $('go').classList.add('live'); syncScreen();
   let k = 0;
   const tick = () => { if (!sending) return; const i = Math.floor((ac.currentTime - t0) / T); while (k <= i && k < paths.length) paths[k++].classList.add('on'); requestAnimationFrame(tick); };
   tick();
-  sending.onended = () => { sending = null; $('go').classList.remove('live'); refresh(); };
+  sending.onended = () => { sending = null; syncScreen(); $('go').classList.remove('live'); refresh(); };
 });
 $('save').addEventListener('click', () => {
   const x = modulate($('text').value.trim(), { mode, sampleRate: 48000 }), v = new DataView(new ArrayBuffer(44 + x.length * 2));
@@ -110,9 +114,8 @@ function onMessage(m) {
   acts.append(c); li.append(p, meta, acts); $('inbox').prepend(li); navigator.vibrate?.(60);
 }
 
-let stream = null, node = null;
 $('listen').addEventListener('click', async () => {
-  if (stream) { stream.getTracks().forEach((t) => t.stop()); node.disconnect(); stream = null; $('listen').textContent = 'Écouter'; $('listen').classList.remove('live'); say('Le micro est coupé.'); progress(null); return; }
+  if (stream) { stream.getTracks().forEach((t) => t.stop()); node.disconnect(); stream = null; syncScreen(); $('listen').textContent = 'Écouter'; $('listen').classList.remove('live'); say('Le micro est coupé.'); progress(null); return; }
   if (!navigator.mediaDevices) { say('Micro indisponible : ouvre la page en https:// ou sur localhost.'); return; }
   const ac = audio();
   try {
@@ -124,7 +127,7 @@ $('listen').addEventListener('click', async () => {
   node = new AudioWorkletNode(ac, 'tap', { numberOfOutputs: 0, channelCount: 1, channelCountMode: 'explicit' });
   node.port.onmessage = ({ data }) => { rx.push(data); scope(data, ac.sampleRate); };
   ac.createMediaStreamSource(stream).connect(node);
-  $('listen').textContent = 'Couper le micro'; $('listen').classList.add('live'); say('J’écoute.');
+  $('listen').textContent = 'Couper le micro'; $('listen').classList.add('live'); say('J’écoute.'); syncScreen();
 });
 $('file').addEventListener('change', async (e) => {
   const f = e.target.files[0]; if (!f) return; e.target.value = '';
